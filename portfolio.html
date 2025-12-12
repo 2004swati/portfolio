@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pavitra Chavan | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- ===================== ADDED CSS ===================== -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f7f9fc;
+            color: #333;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            width: 100%;
+            background: #fff;
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .logo span {
+            color: #ff3b6f;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: #333;
+            font-weight: 500;
+            transition: 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ff3b6f;
+        }
+
+        .menu-toggle {
+            font-size: 25px;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* HERO */
+        .hero {
+            padding-top: 120px;
+            padding-bottom: 80px;
+            background: linear-gradient(135deg, #ff6a88, #ff3b6f);
+            color: #fff;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .hero-text h1 {
+            font-size: 50px;
+            margin-top: 10px;
+        }
+
+        .hero-text h2 {
+            font-weight: 400;
+            margin: 10px 0 20px;
+        }
+
+        .cta-buttons {
+            margin-top: 20px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #fff;
+            color: #ff3b6f;
+        }
+
+        .btn-outline {
+            border: 2px solid #fff;
+            color: #fff;
+        }
+
+        .btn-outline:hover {
+            background: #fff;
+            color: #ff3b6f;
+        }
+
+        .profile-img {
+            width: 270px;
+            height: 270px;
+            border-radius: 50%;
+            border: 5px solid #fff;
+            object-fit: cover;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* SECTIONS */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 35px;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #666;
+        }
+
+        .bg-light {
+            background: #f0f0f5;
+        }
+
+        .bg-dark {
+            background: #222;
+            color: #fff;
+        }
+
+        /* ABOUT */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .about-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .about-card h3 {
+            margin-bottom: 15px;
+            font-size: 22px;
+            color: #ff3b6f;
+        }
+
+        .info-list li {
+            margin-bottom: 10px;
+        }
+
+        /* EDUCATION TIMELINE */
+        .timeline {
+            position: relative;
+            margin-left: 20px;
+        }
+
+        .timeline::before {
+            content: "";
+            width: 4px;
+            height: 100%;
+            background: #ff3b6f;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .timeline-item {
+            margin: 30px 0 30px 30px;
+            position: relative;
+        }
+
+        .timeline-dot {
+            width: 18px;
+            height: 18px;
+            background: #ff3b6f;
+            border-radius: 50%;
+            position: absolute;
+            left: -9px;
+            top: 5px;
+        }
+
+        .timeline-content h3 {
+            color: #ff3b6f;
+        }
+
+        .date {
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* SKILLS */
+        .skills-grid {
+            display: grid;
+            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .skill-category h3 {
+            margin-bottom: 15px;
+            color: #ff3b6f;
+        }
+
+        .skill-bars .skill-bar {
+            margin-bottom: 15px;
+        }
+
+        .bar-bg {
+            width: 100%;
+            height: 10px;
+            background: #ddd;
+            border-radius: 10px;
+        }
+
+        .bar-fill {
+            height: 10px;
+            background: #ff3b6f;
+            border-radius: 10px;
+        }
+
+        /* BLOG */
+        .blog-grid {
+            display: grid;
+            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .blog-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: scale(1.03);
+        }
+
+        .blog-img {
+            font-size: 40px;
+            color: #ff3b6f;
+            margin-bottom: 15px;
+        }
+
+        /* HOBBIES */
+        .hobbies-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hobby-item {
+            text-align: center;
+            padding: 20px;
+            background: #fff;
+            width: 180px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .hobby-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .hobby-item i {
+            font-size: 35px;
+            color: #ff3b6f;
+            margin-bottom: 10px;
+        }
+
+        /* CONTACT */
+        .contact-wrapper {
+            display: grid;
+            gap: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        }
+
+        .contact-item {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+            font-size: 18px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: none;
+            outline: none;
+        }
+
+        .contact-form button {
+            width: 100%;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111;
+            color: #fff;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 20px;
+        }
+
+        /* MOBILE MENU */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                right: -100%;
+                background: #fff;
+                flex-direction: column;
+                width: 200px;
+                padding: 20px;
+                gap: 15px;
+                transition: 0.3s ease;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-content {
+                text-align: center;
+                gap: 30px;
+                justify-content: center;
+            }
+        }
+    </style>
+    <!-- ================= END CSS ================= -->
+</head>
+
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">Swati<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#education" class="nav-link">Education</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#blog" class="nav-link">Blog</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========= -->
+    <header id="home" class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="greeting">Hello, I'm</span>
+                <h1>Swati Chavan</h1>
+                <h2>Engineering Student & Web Developer</h2>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">Contact</a>
+                    <a href="#about" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="img-wrapper">
+                    <img class="profile-img" src="C:\Users\shank\Downloads\WhatsApp Image 2025-12-12 at 6.44.42 PM (1).jpeg" alt="Swati">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3><i class="fa-solid fa-user-graduate"></i> Career Objective</h3>
+                    <p>Motivated engineering student with strong academic performance and hands-on 
+                     experience. Skilled in Python, Flask, and web development.</p>
+                </div>
+
+                <div class="about-card">
+                    <h3><i class="fa-solid fa-location-dot"></i> Details</h3>
+                    <ul class="info-list">
+                        <li><strong>Location:</strong> Vijayapur, Karnataka</li>
+                        <li><strong>Email:</strong> styleiconswati@gmail.com</li>
+                        <li><strong>Phone:</strong> 9113021833</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========== EDUCATION ========== -->
+    <section id="education" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="date">Ongoing</span>
+                        <h3>B.E. (Engineering)</h3>
+                        <p class="institution">BLDEA CET Engineering College</p>
+                        <p class="score">Current: 5th Semester</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="date">Completed</span>
+                        <h3>PUC (Science)</h3>
+                        <p class="institution">Excellent PU  Science College</p>
+                        <p class="score">Score: 95%</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="date">Completed</span>
+                        <h3>SSLC</h3>
+                        <p class="institution">Excellent english medium High School</p>
+                        <p class="score">Score: 98%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section id="skills" class="section">
+        <div class="container">
+            <h2 class="section-title">My Skills</h2>
+
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3><i class="fa-solid fa-laptop-code"></i> Technical</h3>
+
+                    <div class="skill-bars">
+                        <div class="skill-bar">
+                            <span>Python (Basic)</span>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 70%"></div></div>
+                        </div>
+
+                        <div class="skill-bar">
+                            <span>Flask Web Dev</span>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 80%"></div></div>
+                        </div>
+
+                        <div class="skill-bar">
+                            <span>API Integration</span>
+                            <div class="bar-bg"><div class="bar-fill" style="width: 75%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3><i class="fa-solid fa-users"></i> Personal</h3>
+                    <ul class="check-list">
+                        <li><i class="fa-solid fa-check"></i> Communication</li>
+                        <li><i class="fa-solid fa-check"></i> Teamwork</li>
+                        <li><i class="fa-solid fa-check"></i> Problem Solving</li>
+                        <li><i class="fa-solid fa-check"></i> Time Management</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3><i class="fa-solid fa-language"></i> Languages</h3>
+                    <div class="tags">
+                        <span class="tag">English</span>
+                        <span class="tag">Hindi</span>
+                        <span class="tag">Kannada</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== BLOG ========== -->
+    <section id="blog" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">My Blog</h2>
+            <p class="section-subtitle">Sharing experiences in tech & engineering.</p>
+
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <div class="blog-img"><i class="fa-solid fa-code"></i></div>
+                    <div class="blog-content">
+                        <h3>Building a Movie App with Flask</h3>
+                        <p>How I used OMDB API to build a movie app...</p>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-img"><i class="fa-solid fa-robot"></i></div>
+                    <div class="blog-content">
+                        <h3>Why Python is Great for Beginners</h3>
+                        <p>Python's simplicity makes it ideal for students...</p>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-img"><i class="fa-solid fa-pen-nib"></i></div>
+                    <div class="blog-content">
+                        <h3>Life as an Engineering Student</h3>
+                        <p>Balancing studies, projects & hobbies...</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HOBBIES ========== -->
+    <section id="hobbies" class="section">
+        <div class="container">
+            <h2 class="section-title">Hobbies & Interests</h2>
+
+            <div class="hobbies-wrapper">
+                <div class="hobby-item">
+                    <i class="fa-solid fa-newspaper"></i>
+                    <span>Reading Newspapers</span>
+                </div>
+
+                <div class="hobby-item">
+                    <i class="fa-solid fa-music"></i>
+                    <span>Listening to Songs</span>
+                </div>
+
+                <div class="hobby-item">
+                    <i class="fa-solid fa-plane"></i>
+                    <span>Travel</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="section bg-dark">
+        <div class="container">
+            <h2 class="section-title text-white">Contact Me</h2>
+
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="contact-item"><i class="fa-solid fa-phone"></i><span>+91 9113021833</span></div>
+                    <div class="contact-item"><i class="fa-solid fa-envelope"></i><span>styleiconswati@gmail.com</span></div>
+                    <div class="contact-item"><i class="fa-solid fa-location-dot"></i><span>Vijaypur, Karnataka</span></div>
+                </div>
+
+                <form class="contact-form">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea rows="5" placeholder="Your Message" required></textarea>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 Swati Chavan. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        const navLinksItems = document.querySelectorAll('.nav-link');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.querySelector('i').classList.toggle('fa-xmark');
+        });
+
+        navLinksItems.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.querySelector('i').classList.remove('fa-xmark');
+            });
+        });
+    </script>
+</body>
+</html>
